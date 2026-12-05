@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Cleaner for Windows — Dọn ứng dụng, AppData &amp; Recycle Bin (Open Source)</title>
+  <meta name="description" content="App Cleaner cho Windows 10/11: Quét ứng dụng cài đặt, dọn file rác AppData, làm sạch Recycle Bin và theo dõi Activity Monitor (CPU/RAM). 100% Miễn phí & Mã nguồn mở." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="assets/favicon.png" alt="App Cleaner" class="brand-logo" />
+        <span class="brand-name">App Cleaner</span>
+        <span class="badge-tag">Windows • v1.0.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Tính năng</a>
+        <a href="#preview">Giao diện</a>
+        <a href="#smartscreen">Hướng dẫn mở</a>
+        <a href="#download" class="btn-nav">Tải về .EXE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <img src="assets/app-icon.png" alt="App Cleaner Icon" class="hero-app-icon" />
+        <div class="hero-badges">
+          <span class="pill-badge">🪟 Hỗ trợ Windows 10 &amp; Windows 11 (64-bit)</span>
+          <span class="pill-badge">🔓 100% Miễn phí &amp; Mã nguồn mở MIT</span>
+          <span class="pill-badge">🛡️ Không quảng cáo • Không thu thập dữ liệu</span>
+        </div>
+        <h1 class="hero-title">
+          App Cleaner cho Windows <br />
+          <span class="gradient-text">Gỡ app sạch gốc, nhẹ máy tức thì</span>
+        </h1>
+        <p class="hero-desc">
+          Quét toàn bộ phần mềm từ Registry &amp; Microsoft Store, dọn sạch thư mục rác còn sót trong <code>AppData</code> / <code>ProgramData</code>, làm sạch Recycle Bin và theo dõi CPU/RAM theo thời gian thực.
+        </p>
+
+        <div class="download-cta-group" id="download">
+          <a href="https://github.com/dinhhungnoracom/app-cleaner-windows/releases/latest/download/AppCleaner-Setup-1.0.0.exe" class="btn btn-primary">
+            <span class="btn-icon">⬇️</span>
+            <div class="btn-text">
+              <span class="btn-label">Tải bản Cài đặt (.EXE Setup)</span>
+              <span class="btn-sub">v1.0.0 • Windows 10/11 (x64)</span>
+            </div>
+          </a>
+          <a href="https://github.com/dinhhungnoracom/app-cleaner-windows/releases/latest/download/AppCleaner-Portable-1.0.0.exe" class="btn btn-secondary">
+            <span class="btn-icon">⚡</span>
+            <div class="btn-text">
+              <span class="btn-label">Tải bản Portable (.EXE)</span>
+              <span class="btn-sub">Chạy ngay không cần cài đặt</span>
+            </div>
+          </a>
+          <a href="https://github.com/dinhhungnoracom/app-cleaner-windows" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+            <span class="btn-icon">⭐</span>
+            <div class="btn-text">
+              <span class="btn-label">GitHub</span>
+              <span class="btn-sub">Mã nguồn mở MIT</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="preview">
+      <div class="section-header">
+        <span class="section-tag">GIAO DIỆN WINDOWS 11 FLUENT</span>
+        <h2>3 công cụ thiết yếu trong 1 ứng dụng duy nhất</h2>
+        <p>Quản lý ứng dụng, dọn dẹp Recycle Bin và giám sát tiến trình CPU/RAM cực kỳ trực quan.</p>
+      </div>
+
+      <div class="win-window">
+        <div class="win-titlebar">
+          <div class="win-title">🧹 App Cleaner</div>
+          <div class="win-tabs">
+            <button class="wtab active" data-wtab="apps" type="button">📦 Ứng dụng</button>
+            <button class="wtab" data-wtab="trash" type="button">🗑️ Thùng rác</button>
+            <button class="wtab" data-wtab="monitor" type="button">📊 Giám sát</button>
+          </div>
+          <div class="win-controls">
+            <span>─</span><span>□</span><span class="close">✕</span>
+          </div>
+        </div>
+
+        <div class="win-body" id="wtab-apps">
+          <div class="w-stats">
+            <div class="w-card"><span>Cài thêm</span><strong>34 ứng dụng</strong></div>
+            <div class="w-card"><span>Tổng dung lượng</span><strong>18.6 GB</strong></div>
+            <div class="w-card warn"><span>Ứng dụng nặng</span><strong>9 app (&ge; 500 MB)</strong></div>
+            <div class="w-card accent"><span>Ổ đĩa C:</span><strong>Trống 142 GB</strong></div>
+          </div>
+          <div class="w-split">
+            <div class="w-list">
+              <div class="w-row selected"><span>🌐</span><div><strong>Google Chrome</strong><small>Google LLC • v131.0</small></div><b>642 MB</b></div>
+              <div class="w-row"><span>🎬</span><div><strong>CapCut</strong><small>Bytedance • Microsoft Store</small></div><b>1.89 GB</b></div>
+              <div class="w-row"><span>💻</span><div><strong>Visual Studio Code</strong><small>Microsoft Corporation</small></div><b>418 MB</b></div>
+            </div>
+            <div class="w-insp">
+              <h4>File rác AppData (2 thư mục • 213 MB)</h4>
+              <div class="w-leftover">☑ AppData\Roaming\Google\Chrome — <b>145 MB</b></div>
+              <div class="w-leftover">☑ AppData\Local\Google\Chrome\Cache — <b>68 MB</b></div>
+              <button class="w-btn-danger" type="button">🗑 Gỡ cài đặt &amp; Dọn file rác</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="win-body hidden" id="wtab-trash">
+          <div class="w-stats cols-3">
+            <div class="w-card"><span>Số mục trong Recycle Bin</span><strong>12 mục</strong></div>
+            <div class="w-card warn"><span>Dung lượng đang chiếm</span><strong>3.4 GB</strong></div>
+            <div class="w-card accent"><span>Thao tác</span><strong>Mở Explorer • Dọn sạch</strong></div>
+          </div>
+          <div class="w-list">
+            <div class="w-row"><span>📦</span><div><strong>OldInstaller_v2.exe</strong><small>C:\Users\User\Downloads</small></div><b>342 MB</b></div>
+            <div class="w-row"><span>🎞️</span><div><strong>TempVideoExport.mp4</strong><small>C:\Users\User\Videos</small></div><b>1.24 GB</b></div>
+          </div>
+        </div>
+
+        <div class="win-body hidden" id="wtab-monitor">
+          <div class="w-stats cols-3">
+            <div class="w-card"><span>CPU Hệ thống</span><strong style="color:#34d399">16.4%</strong></div>
+            <div class="w-card"><span>Bộ nhớ RAM</span><strong style="color:#60a5fa">9.2 GB / 16 GB</strong></div>
+            <div class="w-card accent"><span>Ổ đĩa C:</span><strong>Trống 142 GB</strong></div>
+          </div>
+          <div class="w-list">
+            <div class="w-row"><span>🌐</span><div><strong>chrome.exe</strong><small>PID 14820 • C:\Program Files\Google\Chrome...</small></div><b>18.2% CPU • 1.1 GB</b></div>
+            <div class="w-row"><span>🎮</span><div><strong>Discord.exe</strong><small>PID 9024 • AppData\Local\Discord...</small></div><b>3.4% CPU • 420 MB</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <span class="section-tag">TÍNH NĂNG CHÍNH</span>
+        <h2>Nhanh, sạch và an toàn cho Windows 10/11</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Quét Registry &amp; Microsoft Store</h3>
+          <p>Đọc trực tiếp từ <code>HKLM</code>, <code>HKCU Uninstall</code> và gói UWP <code>Get-AppxPackage</code> để liệt kê đầy đủ phần mềm đã cài trên máy.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧹</div>
+          <h3>Dọn sạch file rác AppData</h3>
+          <p>Tự động tìm các thư mục còn sót lại sau khi gỡ app trong <code>AppData\Roaming</code>, <code>AppData\Local</code>, <code>LocalLow</code> và <code>ProgramData</code> rồi chuyển an toàn vào Recycle Bin.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗑️</div>
+          <h3>Quản lý Recycle Bin</h3>
+          <p>Kiểm tra nhanh những file/thư mục lớn đang nằm trong Thùng rác Windows và dọn sạch chỉ bằng 1 cú nhấp chuột.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Activity Monitor thời gian thực</h3>
+          <p>Theo dõi mức sử dụng CPU, RAM, ổ đĩa C: và danh sách tiến trình đang chạy; hỗ trợ <strong>Thoát</strong> hoặc <strong>Buộc dừng (taskkill /F)</strong> ứng dụng bị treo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="install-section" id="smartscreen">
+      <div class="section-header">
+        <span class="section-tag">LƯU Ý KHI MỞ LẦN ĐẦU</span>
+        <h2>Cách vượt qua cảnh báo Windows SmartScreen</h2>
+        <p>Vì đây là phần mềm mã nguồn mở miễn phí (chưa mua chứng chỉ ký số EV Code Signing đắt đỏ), Windows Defender SmartScreen có thể hỏi xác nhận ở lần chạy đầu tiên:</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>Bước 1: Nhấn "More info" (Thông tin thêm)</h3>
+          <p>Khi hộp thoại màu xanh <em>"Windows protected your PC"</em> xuất hiện, hãy bấm vào dòng chữ <strong>More info</strong>.</p>
+        </div>
+        <div class="step-card">
+          <h3>Bước 2: Nhấn "Run anyway" (Vẫn chạy)</h3>
+          <p>Nút <strong>Run anyway</strong> sẽ hiện ra ở góc dưới. Nhấn vào đó để khởi chạy App Cleaner bình thường từ những lần sau.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 dinhhungnoracom • <a href="https://github.com/dinhhungnoracom/app-cleaner-windows">GitHub Open Source (MIT)</a> • <a href="https://dinhhungnoracom.github.io/mac-app-cleaner/">Phiên bản macOS</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

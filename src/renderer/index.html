@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>App Cleaner — Windows</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../build/icon.png" alt="App Cleaner" class="brand-icon" onerror="this.style.display='none'" />
+        <div>
+          <h1>App Cleaner</h1>
+          <p class="subtitle">Quét ứng dụng Windows, dọn file rác AppData, Recycle Bin &amp; Giám sát tài nguyên</p>
+        </div>
+      </div>
+
+      <div class="tab-switcher" role="tablist">
+        <button class="tab-btn active" data-tab="apps" type="button">📦 Ứng dụng</button>
+        <button class="tab-btn" data-tab="trash" type="button">🗑️ Thùng rác <span id="trashBadge" class="tab-badge hidden">0</span></button>
+        <button class="tab-btn" data-tab="monitor" type="button">📊 Giám sát</button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="disk-widget">
+          <div class="disk-meta">
+            <span id="diskLabel">Ổ đĩa C:</span>
+            <strong id="diskText">Đang đo...</strong>
+          </div>
+          <div class="disk-bar">
+            <div id="diskBarFill" class="disk-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="refreshBtn" class="btn btn-primary" type="button">↻ Cập nhật</button>
+      </div>
+    </header>
+
+    <!-- Demo Notice (only shown when previewed on non-Windows) -->
+    <div id="demoBanner" class="demo-banner hidden">
+      ℹ️ Đang chạy chế độ xem trước trên macOS/Linux (hiển thị dữ liệu mẫu cho tab Ứng dụng &amp; Thùng rác; tab Giám sát đọc CPU/RAM/tiến trình thật của máy). Đóng gói thành <code>.exe</code> để chạy đầy đủ trên Windows 10/11.
+    </div>
+
+    <!-- TAB 1: APPS -->
+    <section id="tab-apps" class="tab-panel">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Ứng dụng cài thêm</span>
+          <strong class="stat-value" id="statThirdParty">—</strong>
+          <span class="stat-sub" id="statTotalApps">Tổng: —</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng dung lượng ước tính</span>
+          <strong class="stat-value" id="statTotalSize">—</strong>
+          <span class="stat-sub">Chưa tính cache AppData</span>
+        </div>
+        <div class="stat-card stat-warn">
+          <span class="stat-label">Ứng dụng nặng (&ge; 500 MB)</span>
+          <strong class="stat-value" id="statLarge">—</strong>
+          <span class="stat-sub">Nên kiểm tra khi thiếu dung lượng</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Đang hiển thị</span>
+          <strong class="stat-value" id="statVisible">—</strong>
+          <span class="stat-sub" id="statVisibleSize">0 B</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="appSearchInput" type="search" placeholder="Tìm theo tên ứng dụng, nhà phát hành, đường dẫn..." />
+        </div>
+        <div class="filter-pills" id="appFilterPills">
+          <button class="pill active" data-filter="thirdParty" type="button">Cài thêm</button>
+          <button class="pill" data-filter="large" type="button">Nặng (&ge; 500 MB)</button>
+          <button class="pill" data-filter="store" type="button">Microsoft Store</button>
+          <button class="pill" data-filter="all" type="button">Tất cả (gồm hệ thống)</button>
+        </div>
+        <select id="appSortSelect" class="select-input">
+          <option value="size-desc">Dung lượng: Lớn nhất</option>
+          <option value="name-asc">Tên: A → Z</option>
+          <option value="date-desc">Mới cài gần đây</option>
+        </select>
+      </div>
+
+      <div class="workspace">
+        <div class="list-pane">
+          <div id="appsList" class="scroll-list"></div>
+        </div>
+
+        <aside class="inspector-pane">
+          <div id="inspEmpty" class="empty-state">
+            <div class="empty-icon">🪟</div>
+            <h3>Chọn một ứng dụng</h3>
+            <p>Nhấn vào bất kỳ ứng dụng nào bên trái để quét file rác trong <code>AppData</code> / <code>ProgramData</code> và gỡ cài đặt sạch sẽ.</p>
+          </div>
+
+          <div id="inspContent" class="inspector-content hidden">
+            <div class="insp-header">
+              <div class="insp-avatar" id="inspAvatar">AC</div>
+              <div class="insp-title-wrap">
+                <div class="insp-title-row">
+                  <h2 id="inspName">App Name</h2>
+                  <span id="inspSysBadge" class="badge badge-danger hidden">Hệ thống</span>
+                </div>
+                <p id="inspPublisher" class="muted">Publisher</p>
+                <div class="insp-badges" id="inspBadges"></div>
+              </div>
+            </div>
+
+            <div class="insp-meta-grid">
+              <div class="meta-tile"><span>Dung lượng</span><strong id="inspSize">—</strong></div>
+              <div class="meta-tile"><span>Phiên bản</span><strong id="inspVersion">—</strong></div>
+              <div class="meta-tile"><span>Ngày cài</span><strong id="inspDate">—</strong></div>
+              <div class="meta-tile"><span>Nguồn</span><strong id="inspSource">—</strong></div>
+            </div>
+
+            <div class="insp-path-box">
+              <span id="inspLocation" class="mono muted">C:\Program Files\...</span>
+              <button id="openFolderBtn" class="btn btn-secondary btn-sm" type="button">📂 Mở thư mục</button>
+            </div>
+
+            <div class="leftovers-section">
+              <div class="leftovers-header">
+                <div>
+                  <h3>File rác trong AppData &amp; ProgramData</h3>
+                  <p id="leftoversSummary" class="muted">Đang quét...</p>
+                </div>
+                <button id="toggleLeftoversBtn" class="btn btn-ghost btn-sm" type="button">Chọn / Bỏ hết</button>
+              </div>
+              <div id="leftoversList" class="leftovers-list"></div>
+            </div>
+
+            <div class="inspector-footer">
+              <div class="reclaim-row">
+                <span>Giải phóng thêm file rác:</span>
+                <strong id="reclaimLeftoverBytes">0 B</strong>
+              </div>
+              <button id="uninstallBtn" class="btn btn-danger btn-full" type="button">🗑 Gỡ cài đặt &amp; Dọn file rác</button>
+              <p id="protectedNote" class="protected-note hidden">Thành phần hệ thống Windows được bảo vệ.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: RECYCLE BIN -->
+    <section id="tab-trash" class="tab-panel hidden">
+      <div class="stats-grid cols-3">
+        <div class="stat-card">
+          <span class="stat-label">Số mục trong Recycle Bin</span>
+          <strong class="stat-value" id="trashCount">—</strong>
+          <span class="stat-sub">Thùng rác Windows</span>
+        </div>
+        <div class="stat-card stat-warn">
+          <span class="stat-label">Dung lượng đang chiếm</span>
+          <strong class="stat-value" id="trashSize">—</strong>
+          <span class="stat-sub">Có thể giải phóng ngay</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Thao tác nhanh</span>
+          <div class="trash-quick-btns">
+            <button id="openRecycleBtn" class="btn btn-secondary btn-sm" type="button">📂 Mở Recycle Bin</button>
+            <button id="emptyRecycleBtn" class="btn btn-danger btn-sm" type="button">🔥 Dọn sạch Thùng rác</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="trashSearchInput" type="search" placeholder="Tìm file / thư mục trong Recycle Bin..." />
+        </div>
+      </div>
+
+      <div class="list-pane full-height">
+        <div id="trashList" class="scroll-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACTIVITY MONITOR -->
+    <section id="tab-monitor" class="tab-panel hidden">
+      <div class="stats-grid cols-3">
+        <div class="stat-card">
+          <div class="metric-head">
+            <span class="stat-label">CPU Hệ thống</span>
+            <strong id="monCpuText" class="metric-val">0%</strong>
+          </div>
+          <div class="metric-bar"><div id="monCpuBar" class="metric-fill green" style="width: 0%"></div></div>
+          <span class="stat-sub">Tự động cập nhật mỗi 2 giây</span>
+        </div>
+        <div class="stat-card">
+          <div class="metric-head">
+            <span class="stat-label">Bộ nhớ RAM</span>
+            <strong id="monRamText" class="metric-val">—</strong>
+          </div>
+          <div class="metric-bar"><div id="monRamBar" class="metric-fill blue" style="width: 0%"></div></div>
+          <span id="monRamSub" class="stat-sub">Trống: —</span>
+        </div>
+        <div class="stat-card">
+          <div class="metric-head">
+            <span class="stat-label">Ổ đĩa Hệ thống</span>
+            <strong id="monDiskText" class="metric-val">—</strong>
+          </div>
+          <div class="metric-bar"><div id="monDiskBar" class="metric-fill teal" style="width: 0%"></div></div>
+          <span id="monDiskSub" class="stat-sub">Tổng dung lượng: —</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="procSearchInput" type="search" placeholder="Tìm tiến trình, tên app, PID..." />
+        </div>
+        <div class="filter-pills" id="procFilterPills">
+          <button class="pill active" data-pfilter="apps" type="button">Chỉ ứng dụng</button>
+          <button class="pill" data-pfilter="all" type="button">Tất cả tiến trình</button>
+        </div>
+        <select id="procSortSelect" class="select-input">
+          <option value="cpu-desc">CPU: Cao nhất</option>
+          <option value="ram-desc">RAM: Nhiều nhất</option>
+          <option value="name-asc">Tên: A → Z</option>
+        </select>
+      </div>
+
+      <div class="list-pane full-height">
+        <div class="proc-table-head">
+          <span>TIẾN TRÌNH / ỨNG DỤNG</span>
+          <span class="col-right">PID</span>
+          <span class="col-right">% CPU</span>
+          <span class="col-right">RAM</span>
+          <span class="col-center">THAO TÁC</span>
+        </div>
+        <div id="procList" class="scroll-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalDesc" class="muted"></p>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn btn-secondary" type="button">Huỷ</button>
+        <button id="modalConfirmBtn" class="btn btn-danger" type="button">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

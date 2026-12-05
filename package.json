@@ -1,0 +1,56 @@
+{
+  "name": "app-cleaner-windows",
+  "version": "1.0.0",
+  "description": "App Cleaner for Windows — Quét ứng dụng, dọn file rác AppData, làm sạch Recycle Bin và theo dõi Activity Monitor (CPU/RAM).",
+  "main": "src/main/main.js",
+  "author": "dinhhungnoracom",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.dinhhungnoracom.appcleaner",
+    "productName": "App Cleaner",
+    "copyright": "Copyright © 2026 dinhhungnoracom",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "App Cleaner",
+      "artifactName": "AppCleaner-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "AppCleaner-Portable-${version}.exe"
+    }
+  }
+}
